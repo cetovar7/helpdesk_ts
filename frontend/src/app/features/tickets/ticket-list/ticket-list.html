@@ -1,0 +1,79 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Tickets</h1>
+  <a routerLink="/tickets/nuevo" class="btn btn-primary">Nuevo ticket</a>
+</div>
+
+<form [formGroup]="filters" class="row g-2 mb-3">
+  <div class="col-12 col-md-6">
+    <label for="q" class="form-label">Buscar</label>
+    <input id="q" type="search" class="form-control" formControlName="q" placeholder="Título o descripción" />
+  </div>
+  <div class="col-6 col-md-3">
+    <label for="status" class="form-label">Estado</label>
+    <select id="status" class="form-select" formControlName="status">
+      <option [ngValue]="null">Todos</option>
+      <option [ngValue]="1">Abierto</option>
+      <option [ngValue]="2">En progreso</option>
+      <option [ngValue]="3">Resuelto</option>
+      <option [ngValue]="4">Cerrado</option>
+    </select>
+  </div>
+  <div class="col-6 col-md-3">
+    <label for="priority" class="form-label">Prioridad</label>
+    <select id="priority" class="form-select" formControlName="priority">
+      <option [ngValue]="null">Todas</option>
+      <option [ngValue]="1">Baja</option>
+      <option [ngValue]="2">Media</option>
+      <option [ngValue]="3">Alta</option>
+      <option [ngValue]="4">Crítica</option>
+    </select>
+  </div>
+</form>
+
+@if (error()) {
+  <app-alert-message [message]="error()" />
+}
+
+@if (loading()) {
+  <app-spinner />
+} @else if (result(); as data) {
+  <div class="overflow-auto bg-white border rounded mb-3">
+    <table mat-table [dataSource]="data.items" class="w-100">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Título</th>
+        <td mat-cell *matCellDef="let ticket">#{{ ticket.id }} {{ ticket.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="priority">
+        <th mat-header-cell *matHeaderCellDef>Prioridad</th>
+        <td mat-cell *matCellDef="let ticket"><app-priority-badge [value]="ticket.priority" /></td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let ticket"><app-status-badge [value]="ticket.status" /></td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Creado</th>
+        <td mat-cell *matCellDef="let ticket" class="text-nowrap">{{ ticket.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let ticket; columns: columns" class="fila" (click)="open(ticket)"></tr>
+
+      <tr *matNoDataRow>
+        <td class="text-center text-muted p-4" [attr.colspan]="columns.length">No hay tickets con esos filtros.</td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="data.totalCount"
+    [pageSize]="pageSize"
+    [pageIndex]="page() - 1"
+    [hidePageSize]="true"
+    [showFirstLastButtons]="true"
+    (page)="onPage($event)"
+  />
+}

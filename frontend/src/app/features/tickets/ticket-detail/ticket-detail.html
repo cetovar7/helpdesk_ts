@@ -1,0 +1,69 @@
+<a routerLink="/tickets" class="btn btn-outline-secondary btn-sm mb-3">&larr; Volver al listado</a>
+
+@if (loading()) {
+  <app-spinner />
+} @else if (error()) {
+  <app-alert-message [message]="error()" />
+} @else if (ticket(); as ticket) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+        <h1 class="h4 mb-0">#{{ ticket.id }} {{ ticket.title }}</h1>
+        <span class="d-flex gap-1">
+          <app-priority-badge [value]="ticket.priority" />
+          <app-status-badge [value]="ticket.status" />
+        </span>
+      </div>
+
+      <p class="text-muted small mb-3">
+        Creado por {{ ticket.createdBy }} el {{ ticket.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+        @if (ticket.updatedAt) {
+          · Actualizado el {{ ticket.updatedAt | date: 'dd/MM/yyyy HH:mm' }}
+        }
+      </p>
+
+      <p class="mb-3" style="white-space: pre-wrap">{{ ticket.description }}</p>
+
+      @if (nextStatus(); as next) {
+        <button type="button" class="btn btn-success" [disabled]="changingStatus()" (click)="advanceStatus()">
+          @if (changingStatus()) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          }
+          Pasar a {{ next.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (actionError()) {
+    <app-alert-message [message]="actionError()" />
+  }
+
+  <h2 class="h5">Comentarios ({{ comments().length }})</h2>
+
+  @if (comments().length === 0) {
+    <p class="text-muted">Todavía no hay comentarios.</p>
+  } @else {
+    <ul class="list-group mb-3">
+      @for (comment of comments(); track comment.id) {
+        <li class="list-group-item">
+          <div class="small text-muted">{{ comment.createdBy }} · {{ comment.createdAt | date: 'dd/MM/yyyy HH:mm' }}</div>
+          <div style="white-space: pre-wrap">{{ comment.text }}</div>
+        </li>
+      }
+    </ul>
+  }
+
+  <form [formGroup]="commentForm" (ngSubmit)="addComment()" novalidate>
+    <label for="comment" class="form-label">Agregar comentario</label>
+    <textarea id="comment" rows="3" class="form-control" formControlName="text"></textarea>
+    <app-field-error [control]="commentForm.controls.text" />
+
+    <button type="submit" class="btn btn-primary mt-2" [disabled]="savingComment()">
+      @if (savingComment()) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      Comentar
+    </button>
+  </form>
+}

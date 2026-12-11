@@ -1,0 +1,22 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: mat.$azure-palette,
+    typography: (plain-family: system-ui, brand-family: system-ui),
+    density: 0,
+  ));
+}
+
+body {
+  background-color: #f8f9fa;
+}
+
+// Filas del listado de tickets: se pueden abrir con clic
+tr.fila {
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f1f3f5;
+  }
+}

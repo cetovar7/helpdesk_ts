@@ -1,0 +1,16 @@
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/tickets">Helpdesk</a>
+
+    @if (auth.session(); as session) {
+      <div class="d-flex align-items-center gap-2 text-white">
+        <span class="small d-none d-sm-inline">{{ session.displayName }}</span>
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="auth.logout()">Salir</button>
+      </div>
+    }
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet />
+</main>

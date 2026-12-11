@@ -1,0 +1,45 @@
+# Compilación .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+*.user
+*.suo
+*.log
+TestResults/
+coverage/
+
+# Visual Studio / editores / sistema
+.vs/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs de la aplicación (NLog)
+logs/
+
+# Base de datos local y estado de sesión
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+session-state/
+
+# Frontend (Angular / Node)
+node_modules/
+dist/
+.angular/
+.vscode/
+out-tsc/
+npm-debug.log*
+
+# Secretos y configuración local
+# .env
+# .env.*
+# appsettings.*.local.json
+# secrets.json
